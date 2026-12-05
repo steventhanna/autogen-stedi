@@ -284,6 +284,8 @@ pub mod submit_claim_attachment_raw_x12_request_content;
 pub use self::submit_claim_attachment_raw_x12_request_content::SubmitClaimAttachmentRawX12RequestContent;
 pub mod submit_claim_attachment_raw_x12_response_content;
 pub use self::submit_claim_attachment_raw_x12_response_content::SubmitClaimAttachmentRawX12ResponseContent;
+pub mod temporarily_unavailable_exception_response_content;
+pub use self::temporarily_unavailable_exception_response_content::TemporarilyUnavailableExceptionResponseContent;
 pub mod third_party_organization;
 pub use self::third_party_organization::ThirdPartyOrganization;
 pub mod throttling_exception;
