@@ -23,6 +23,9 @@ pub struct BatchItem {
     /// The date and time when the eligibility check was created.
     #[serde(rename = "createdAt")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Whether Stedi received a response from the payer for this eligibility check and, if it didn't, why. Stedi sets this once the eligibility check reaches a final state. It's absent while the check is still in progress, and for checks that finished before Stedi started recording delivery information.  This object is independent of `additionalInfo.eligibility.aaaErrors`: a payer's `AAA` errors are a response from the payer, so they appear in `aaaErrors`, not in `delivery.reason`.
+    #[serde(rename = "delivery", skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<Box<models::BatchItemDelivery>>,
     /// Only relevant for batches submitted through the JSON API. This is the index of the item in the batch. It starts at 0.
     #[serde(rename = "index", skip_serializing_if = "Option::is_none")]
     pub index: Option<i32>,
@@ -47,6 +50,7 @@ impl BatchItem {
             additional_info: None,
             batch_id,
             created_at,
+            delivery: None,
             index: None,
             request_id: None,
             row_number: None,
