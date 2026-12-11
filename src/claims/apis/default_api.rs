@@ -24,6 +24,7 @@ pub enum CreateClaimAttachmentFileError {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -38,6 +39,7 @@ pub enum CreateProfessionalClaimSubmissionError {
     Status409(models::ConflictExceptionResponseContent),
     Status429(models::CreateProfessionalClaimSubmission429ErrorResponseContent),
     Status500(models::CreateProfessionalClaimSubmission500ErrorResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -51,6 +53,7 @@ pub enum GetClaimError {
     Status404(models::GetClaim404ErrorResponseContent),
     Status429(models::GetClaim429ErrorResponseContent),
     Status500(models::GetClaim500ErrorResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -64,6 +67,7 @@ pub enum GetClaimTimelineError {
     Status404(models::GetClaimTimeline404ErrorResponseContent),
     Status429(models::GetClaimTimeline429ErrorResponseContent),
     Status500(models::GetClaimTimeline500ErrorResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -77,6 +81,7 @@ pub enum GetProfessionalClaimSubmissionError {
     Status404(models::GetProfessionalClaimSubmission404ErrorResponseContent),
     Status429(models::GetProfessionalClaimSubmission429ErrorResponseContent),
     Status500(models::GetProfessionalClaimSubmission500ErrorResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -90,6 +95,7 @@ pub enum ListClaimsError {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ListClaims429ErrorResponseContent),
     Status500(models::ListClaims500ErrorResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -102,6 +108,7 @@ pub enum SubmitClaimAttachmentRawX12Error {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
@@ -115,6 +122,7 @@ pub enum ValidateProfessionalClaimSubmissionError {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ValidateProfessionalClaimSubmission429ErrorResponseContent),
     Status500(models::ValidateProfessionalClaimSubmission500ErrorResponseContent),
+    Status503(models::TemporarilyUnavailableExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
 
