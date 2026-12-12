@@ -26,7 +26,7 @@ pub enum ClaimsRawX12SubmissionError {
     Status422(models::RequestChangedExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::ClaimsRawX12Submission503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -42,7 +42,7 @@ pub enum ClaimsSubmissionError {
     Status422(models::RequestChangedExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::ClaimsSubmission503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -58,7 +58,7 @@ pub enum DentalClaimsRawX12SubmissionError {
     Status422(models::RequestChangedExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::DentalClaimsRawX12Submission503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -74,7 +74,7 @@ pub enum DentalClaimsSubmissionError {
     Status422(models::RequestChangedExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::DentalClaimsSubmission503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -88,7 +88,7 @@ pub enum ExportPdfError {
     Status404(models::ExportPdf404ErrorResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::ExportPdf503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -102,7 +102,7 @@ pub enum GetPdf1500Error {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::GetPdf1500503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -118,7 +118,7 @@ pub enum InstitutionalClaimsRawX12SubmissionError {
     Status422(models::RequestChangedExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::InstitutionalClaimsRawX12Submission503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -134,7 +134,7 @@ pub enum InstitutionalClaimsSubmissionError {
     Status422(models::RequestChangedExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::InstitutionalClaimsSubmission503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }

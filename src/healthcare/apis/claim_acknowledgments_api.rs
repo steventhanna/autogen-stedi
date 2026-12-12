@@ -24,7 +24,7 @@ pub enum ConvertReport277Error {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::ConvertReport277503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
