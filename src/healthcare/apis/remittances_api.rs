@@ -24,7 +24,7 @@ pub enum ConvertReport835Error {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::ConvertReport835503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }
@@ -38,7 +38,7 @@ pub enum GetElectronicRemittanceAdvicePdfError {
     Status404(models::ResourceNotFoundExceptionResponseContent),
     Status429(models::ThrottlingExceptionResponseContent),
     Status500(models::InternalFailureExceptionResponseContent),
-    Status503(models::ServiceUnavailableExceptionResponseContent),
+    Status503(models::GetElectronicRemittanceAdvicePdf503ErrorResponseContent),
     Status504(models::GatewayTimeoutExceptionResponseContent),
     UnknownValue(serde_json::Value),
 }

@@ -17,7 +17,7 @@ pub struct ProfessionalClaimSubmissionPayer {
     /// **[CMS-1500 Carrier Block]** The payer's mailing address.
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
     pub address: Option<Box<models::ProfessionalClaimSubmissionAddress>>,
-    /// **[CMS-1500 Carrier Block]** The Stedi payer ID for the payer being billed. Visit the [Payer Network](https://www.stedi.com/healthcare/network) for a complete list.  - You can send requests using the primary payer ID, the Stedi payer ID, or any alias listed in the payer record.  - You must include leading 0 characters. Payer IDs are alphanumeric strings and must be treated as complete strings, not integers. For example, use `00540` for SISCO, not `540`.
+    /// **[CMS-1500 Carrier Block]** The Stedi payer ID for the payer being billed. Visit the [Payer Network](https://www.stedi.com/healthcare/network) for a complete list.  - You can send requests using the primary payer ID, the Stedi payer ID, or any payer ID alias listed in the payer record. Stedi routes requests that use an [alias](https://www.stedi.com/docs/healthcare/supported-payers#payer-id-aliases) to the correct payer, so you don't need to maintain your own mapping of payer IDs.  - You must include leading 0 characters. Payer IDs are alphanumeric strings and must be treated as complete strings, not integers. For example, use `00540` for SISCO, not `540`.
     #[serde(rename = "id")]
     pub id: String,
     /// **[CMS-1500 Carrier Block]** The payer's business name, such as `Aetna` or `Cigna`.
