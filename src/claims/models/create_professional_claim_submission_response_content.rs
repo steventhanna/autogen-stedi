@@ -20,6 +20,9 @@ pub struct CreateProfessionalClaimSubmissionResponseContent {
     /// Failed claim edits that caused Stedi to reject the claim.   - When present, Stedi stored the claim and generated a 277CA claim acknowledgment for the rejection, but didn't send the claim to the payer. You must fix all errors before resubmitting.   - When absent, the claim data passed Stedi's edits and Stedi sent the claim to the payer.
     #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]
     pub errors: Option<Vec<models::ClaimRejectionError>>,
+    /// Identifiers for the claim and its service lines and attachments, as Stedi sent them to the payer. Stedi only returns this object when it sends the claim to the payer.
+    #[serde(rename = "references", skip_serializing_if = "Option::is_none")]
+    pub references: Option<Box<models::ClaimSubmissionReferences>>,
     /// A unique identifier for a specific submission of a claim within Stedi. Stedi generates a submission ID for the initial submission and then a new submission ID for every resubmission of the same claim. This is different from the claim ID, which doesn't change throughout the claim's lifecycle.
     #[serde(rename = "submissionId")]
     pub submission_id: String,
@@ -31,6 +34,7 @@ impl CreateProfessionalClaimSubmissionResponseContent {
         CreateProfessionalClaimSubmissionResponseContent {
             claim_id,
             errors: None,
+            references: None,
             submission_id,
         }
     }
