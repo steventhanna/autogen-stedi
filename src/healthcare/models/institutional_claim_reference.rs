@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// InstitutionalClaimReference : Information about the claim.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct InstitutionalClaimReference {
+    /// Identifiers for the claim's [attachments](https://www.stedi.com/docs/healthcare/submit-claim-attachments). Stedi only returns this list when it sends the claim to the payer and the claim has attachment control numbers.
+    #[serde(rename = "attachments", skip_serializing_if = "Option::is_none")]
+    pub attachments: Option<Vec<models::AttachmentResponseIdentifier>>,
     /// The type of claim, always `INST`.
     #[serde(rename = "claimType", skip_serializing_if = "Option::is_none")]
     pub claim_type: Option<String>,
@@ -50,6 +53,7 @@ impl InstitutionalClaimReference {
     /// Information about the claim.
     pub fn new() -> InstitutionalClaimReference {
         InstitutionalClaimReference {
+            attachments: None,
             claim_type: None,
             correlation_id: None,
             customer_claim_number: None,
