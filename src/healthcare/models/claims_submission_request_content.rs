@@ -55,7 +55,7 @@ pub struct ClaimsSubmissionRequestContent {
     /// Secondary identifiers for the payer. You can include up to three properties in this object.
     #[serde(rename = "tradingPartnerSecondaryIdentifiers", skip_serializing_if = "Option::is_none")]
     pub trading_partner_secondary_identifiers: Option<Box<models::TradingPartnerSecondaryIdentifiers>>,
-    /// The payer ID. Visit the [Payer Network](https://www.stedi.com/healthcare/network) for a complete list.  - You can send requests using the primary payer ID, the Stedi payer ID, or any alias listed in the payer record.  - You must include leading `0` characters - payer IDs are alphanumeric strings and must be treated as complete strings, not integers. For example, use `00540` for SISCO, not `540`.
+    /// The payer ID. Visit the [Payer Network](https://www.stedi.com/healthcare/network) for a complete list.  - You can send requests using the primary payer ID, the Stedi payer ID, or any payer ID alias listed in the payer record. Stedi routes requests that use an [alias](https://www.stedi.com/docs/healthcare/supported-payers#payer-id-aliases) to the correct payer, so you don't need to maintain your own mapping of payer IDs.  - You must include leading `0` characters - payer IDs are alphanumeric strings and must be treated as complete strings, not integers. For example, use `00540` for SISCO, not `540`.
     #[serde(rename = "tradingPartnerServiceId")]
     pub trading_partner_service_id: String,
     /// Whether you want to send a test or production claim. This property also allows you to filter claims in the Stedi portal by production or test data. By default, this property is set to `P` for production data. Use `T` to designate a claim as test data.
