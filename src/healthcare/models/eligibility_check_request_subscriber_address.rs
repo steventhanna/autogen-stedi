@@ -11,16 +11,16 @@
 use crate::healthcare::models;
 use serde::{Deserialize, Serialize};
 
-/// EligibilityCheckRequestSubscriberAddress : The subscriber's address. When providing address information: - `addressLine1` and `city` are **required** for standard eligibility checks and MBI lookups with SSN. We also recommend including `state` for member identification. - When performing an [MBI lookup without SSN](https://www.stedi.com/docs/healthcare/mbi-lookup) (Payer ID: `MBILUNOSSN`), only `state` is required. You can omit `addressLine1` and `city`.
+/// EligibilityCheckRequestSubscriberAddress : The subscriber's address. When providing address information: - `addressLine1` and `city` are **required** for standard eligibility checks and MBI lookups with SSN. We also recommend including `state` for member identification. - When performing an [MBI lookup without SSN](https://www.stedi.com/docs/healthcare/mbi-lookup) (Payer ID: `MBILUNOSSN`), only `state` is required. You can omit `addressLine1` and `city`. - For any other payer, if the address has `state` but neither `addressLine1` nor `city`, Stedi doesn't send the address to the payer and runs the eligibility check without it.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EligibilityCheckRequestSubscriberAddress {
-    /// The first line of the address. Required for all payers except payer ID `MBILUNOSSN`.
+    /// The first line of the address. Required for all payers except payer ID `MBILUNOSSN`. For other payers, an address with `state` but neither `addressLine1` nor `city` isn't sent to the payer.
     #[serde(rename = "addressLine1", skip_serializing_if = "Option::is_none")]
     pub address_line1: Option<String>,
     /// The second line of the address.
     #[serde(rename = "addressLine2", skip_serializing_if = "Option::is_none")]
     pub address_line2: Option<String>,
-    /// The city. Required for all payers except payer ID `MBILUNOSSN`.
+    /// The city. Required for all payers except payer ID `MBILUNOSSN`. For other payers, an address with `state` but neither `addressLine1` nor `city` isn't sent to the payer.
     #[serde(rename = "city", skip_serializing_if = "Option::is_none")]
     pub city: Option<String>,
     /// The two-letter country code from [Part 1 of ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
@@ -38,7 +38,7 @@ pub struct EligibilityCheckRequestSubscriberAddress {
 }
 
 impl EligibilityCheckRequestSubscriberAddress {
-    /// The subscriber's address. When providing address information: - `addressLine1` and `city` are **required** for standard eligibility checks and MBI lookups with SSN. We also recommend including `state` for member identification. - When performing an [MBI lookup without SSN](https://www.stedi.com/docs/healthcare/mbi-lookup) (Payer ID: `MBILUNOSSN`), only `state` is required. You can omit `addressLine1` and `city`.
+    /// The subscriber's address. When providing address information: - `addressLine1` and `city` are **required** for standard eligibility checks and MBI lookups with SSN. We also recommend including `state` for member identification. - When performing an [MBI lookup without SSN](https://www.stedi.com/docs/healthcare/mbi-lookup) (Payer ID: `MBILUNOSSN`), only `state` is required. You can omit `addressLine1` and `city`. - For any other payer, if the address has `state` but neither `addressLine1` nor `city`, Stedi doesn't send the address to the payer and runs the eligibility check without it.
     pub fn new() -> EligibilityCheckRequestSubscriberAddress {
         EligibilityCheckRequestSubscriberAddress {
             address_line1: None,

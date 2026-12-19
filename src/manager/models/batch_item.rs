@@ -23,6 +23,9 @@ pub struct BatchItem {
     /// The date and time when the eligibility check was created.
     #[serde(rename = "createdAt")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Details about the eligibility check's processing status. For completed checks, `status` indicates whether Stedi received a response from the payer. If not, use `reason` and `message` to understand why.  Not present for checks that fail validation, because Stedi never sends them to the payer.  Payer `AAA` errors are a response from the payer, so they appear in `additionalInfo.eligibility.aaaErrors`, not in this object.
+    #[serde(rename = "delivery", skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<Box<models::BatchItemDelivery>>,
     /// Only relevant for batches submitted through the JSON API. This is the index of the item in the batch. It starts at 0.
     #[serde(rename = "index", skip_serializing_if = "Option::is_none")]
     pub index: Option<i32>,
@@ -32,7 +35,7 @@ pub struct BatchItem {
     /// Only relevant for batches submitted through CSV upload. This is the row number for this eligibility check in the CSV file. It starts at 2 because the first row of the CSV file is the header.
     #[serde(rename = "rowNumber", skip_serializing_if = "Option::is_none")]
     pub row_number: Option<i32>,
-    /// The current state of the eligibility check. Can be:   - `PENDING`: Stedi hasn't begun processing the eligibility check.   - `VALIDATED`: Stedi finished validating the eligibility check and is ready to execute it.   - `VALIDATION_FAILED`: Stedi found errors in the eligibility check that you need to fix before processing can continue. This is typically due to malformed CSV data, missing required fields, or invalid values.   - `STARTED`: Stedi has begun processing the eligibility check.   - `RETRYING`: Stedi is retrying the eligibility check. Stedi retries eligibility checks that fail due to payer connectivity issues for up to 8 hours.   - `COMPLETED`: Stedi successfully processed the eligibility check and received a response from the payer. This doesn't indicate that the payer has active coverage, only that Stedi was able to get a response.   - `COMPLETED_WITH_ERRORS`: Stedi finished processing the eligibility check, but couldn't get a response from the payer. A common reason for failure is payer connectivity issues.
+    /// The current state of the eligibility check. Can be:   - `PENDING`: Stedi hasn't begun processing the eligibility check.   - `VALIDATED`: Stedi finished validating the eligibility check and is ready to execute it.   - `VALIDATION_FAILED`: Stedi found errors in the eligibility check that you need to fix before processing can continue. This is typically due to malformed CSV data, missing required fields, or invalid values.   - `STARTED`: Stedi has begun processing the eligibility check.   - `RETRYING`: Stedi is retrying the eligibility check. Stedi retries eligibility checks that fail due to payer connectivity issues for up to 8 hours.   - `COMPLETED`: Stedi successfully processed the eligibility check and received a response from the payer. This doesn't indicate that the payer has active coverage, only that Stedi was able to get a response.   - `COMPLETED_WITH_ERRORS`: Stedi finished processing the eligibility check, but couldn't get a response from the payer. A common reason for failure is payer connectivity issues. This shape is deprecated since 2026-12-15: Use `delivery.status` instead. Stedi still returns `state` for backward compatibility.
     #[serde(rename = "state")]
     pub state: models::BatchItemState,
     /// The date and time when the eligibility check was last updated.
@@ -47,6 +50,7 @@ impl BatchItem {
             additional_info: None,
             batch_id,
             created_at,
+            delivery: None,
             index: None,
             request_id: None,
             row_number: None,
