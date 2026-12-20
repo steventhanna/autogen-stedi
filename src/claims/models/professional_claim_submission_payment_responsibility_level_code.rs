@@ -11,8 +11,8 @@
 use crate::claims::models;
 use serde::{Deserialize, Serialize};
 
-/// ProfessionalClaimSubmissionPaymentResponsibilityLevelCode : The payer's responsibility level for the claim.   - `PRIMARY`: The payer is the primary payer for this claim.
-/// The payer's responsibility level for the claim.   - `PRIMARY`: The payer is the primary payer for this claim.
+/// ProfessionalClaimSubmissionPaymentResponsibilityLevelCode : The payer's responsibility level for the claim.
+/// The payer's responsibility level for the claim.
 #[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ProfessionalClaimSubmissionPaymentResponsibilityLevelCode {
     #[serde(rename = "PRIMARY")]

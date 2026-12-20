@@ -44,7 +44,7 @@ pub struct CreateEnrollmentRequestContent {
     /// The type of transactions included in the enrollment.
     #[serde(rename = "transactions")]
     pub transactions: Box<models::EnrolledTransactionsList>,
-    /// The email address where Stedi should send updates about the enrollment. We'll use it to notify you when there are next steps and send updates on the enrollment's status.  - This email address can be different from the `primaryContact.email` where the payer sends communications about the enrollment.  - For [automatic enrollment requests](https://www.stedi.com/docs/healthcare/create-manage-transaction-enrollments#automatic-enrollment-requests), Stedi sets this to the oldest account member with the Admin role.
+    /// The email address where Stedi should send updates about the enrollment. We'll use it to notify you when there are next steps and send updates on the enrollment's status.  - This email address can be different from the `primaryContact.email` where the payer sends communications about the enrollment.  - For [automatic enrollment requests](https://www.stedi.com/docs/healthcare/transaction-enrollment#automatic-enrollment-requests), Stedi sets this to the oldest account member with the Admin role.
     #[serde(rename = "userEmail")]
     pub user_email: String,
 }
