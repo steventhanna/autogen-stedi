@@ -44,7 +44,7 @@ pub struct ProfessionalClaimSubmissionOtherInsured {
     /// How the patient is related to the person insured under the other policy.
     #[serde(rename = "relationshipToInsured")]
     pub relationship_to_insured: models::ProfessionalClaimSubmissionOtherInsuredRelationshipToInsured,
-    /// The other payer's responsibility level for this claim, relative to the payer being billed.
+    /// The other payer's position in the payment order for this claim, such as `PRIMARY` for the payer that pays first.
     #[serde(rename = "responsibilityLevel")]
     pub responsibility_level: models::ProfessionalClaimSubmissionResponsibilityLevel,
     /// The Social Security Number of the person insured under the other policy. Only include when specifically instructed by a payer.

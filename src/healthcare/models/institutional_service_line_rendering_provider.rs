@@ -11,7 +11,7 @@
 use crate::healthcare::models;
 use serde::{Deserialize, Serialize};
 
-/// InstitutionalServiceLineRenderingProvider : Information about the provider who delivered the medical services or non-surgical procedures in this service line. This must be an individual, not an organization, and you must include the provider's `lastName` and an identifier, which is typically the `npi`. The provider's `firstName` is also required, if applicable.  Include this object when the following are both true:     - The rendering provider for this service line is different than the provider listed in the `attending` and `rendering` objects for the entire claim.     - State or federal regulatory requirements call for a combined claim. A combined claim includes both facility and professional components, such as a Medicaid clinic bill or a critical access hospital claim.
+/// InstitutionalServiceLineRenderingProvider : Information about the provider who delivered the medical services or non-surgical procedures in this service line. This must be an individual, not an organization, and you must include the provider's `lastName` and an identifier, which is typically the `npi`.  Include this object when the following are both true: - The rendering provider for this service line is different than the provider listed in the `attending` object and the claim-level rendering provider in the `rendering` object or the `providers` array. - State or federal regulatory requirements call for a combined claim. A combined claim includes both facility and professional components, such as a Medicaid clinic bill or a critical access hospital claim.  If your service lines list more than one rendering provider, also include a claim-level rendering provider. Some payers reject the claim without one.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct InstitutionalServiceLineRenderingProvider {
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
@@ -44,7 +44,7 @@ pub struct InstitutionalServiceLineRenderingProvider {
     pub provider_type: Option<models::RenderingProviderType>,
     #[serde(rename = "providerUpinNumber", skip_serializing_if = "Option::is_none")]
     pub provider_upin_number: Option<String>,
-    /// Additional identifiers for the provider. You can set `qualifier` to `2U` - Payer Identification Number.
+    /// Additional identifiers for the provider. Set `qualifier` to `0B` - State License Number, `1G` - Provider UPIN Number, `G2` - Provider Commercial Number, or `LU` - Location Number. `LU` applies only to rendering providers, so Stedi leaves it out for referring providers. Stedi rejects claims with any other `qualifier`. UPIN is deprecated, so don't use `1G`.
     #[serde(rename = "referenceIdentification", skip_serializing_if = "Option::is_none")]
     pub reference_identification: Option<Vec<models::InstitutionalReferenceIdentification>>,
     #[serde(rename = "secondaryIdentificationQualifierCode", skip_serializing_if = "Option::is_none")]
@@ -62,7 +62,7 @@ pub struct InstitutionalServiceLineRenderingProvider {
 }
 
 impl InstitutionalServiceLineRenderingProvider {
-    /// Information about the provider who delivered the medical services or non-surgical procedures in this service line. This must be an individual, not an organization, and you must include the provider's `lastName` and an identifier, which is typically the `npi`. The provider's `firstName` is also required, if applicable.  Include this object when the following are both true:     - The rendering provider for this service line is different than the provider listed in the `attending` and `rendering` objects for the entire claim.     - State or federal regulatory requirements call for a combined claim. A combined claim includes both facility and professional components, such as a Medicaid clinic bill or a critical access hospital claim.
+    /// Information about the provider who delivered the medical services or non-surgical procedures in this service line. This must be an individual, not an organization, and you must include the provider's `lastName` and an identifier, which is typically the `npi`.  Include this object when the following are both true: - The rendering provider for this service line is different than the provider listed in the `attending` object and the claim-level rendering provider in the `rendering` object or the `providers` array. - State or federal regulatory requirements call for a combined claim. A combined claim includes both facility and professional components, such as a Medicaid clinic bill or a critical access hospital claim.  If your service lines list more than one rendering provider, also include a claim-level rendering provider. Some payers reject the claim without one.
     pub fn new() -> InstitutionalServiceLineRenderingProvider {
         InstitutionalServiceLineRenderingProvider {
             address: None,
