@@ -17,13 +17,16 @@ pub struct ProfessionalClaimSubmissionInsured {
     /// **[CMS-1500 Box 7]** The mailing address for the insured's permanent residence.
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
     pub address: Option<Box<models::ProfessionalClaimSubmissionAddress>>,
+    /// The type of plan being billed, such as commercial insurance, Blue Cross Blue Shield, or an HMO.   - If `insuranceType` is `OTHER`, set this to the plan's actual type, such as `COMMERCIAL_INSURANCE`. If you leave it out, Stedi sends `ZZ` (Mutually Defined), which some payers reject.   - Otherwise, either omit this property or set it to the value that matches `insuranceType`, which is `MEDICARE_PART_B` for `MEDICARE`, `MEDICAID` for `MEDICAID`, `TRICARE` for `TRICARE`, `VETERANS_AFFAIRS_PLAN` for `CHAMPVA`, or `WORKERS_COMPENSATION_HEALTH_CLAIM` for `FECA_BLK_LUNG`. Stedi rejects any other combination.
+    #[serde(rename = "claimFilingIndicator", skip_serializing_if = "Option::is_none")]
+    pub claim_filing_indicator: Option<models::ProfessionalClaimSubmissionClaimFilingIndicator>,
     /// **[CMS-1500 Box 11a]** The insured's date of birth. Used to distinguish the insured from other members with similar names.
     #[serde(rename = "dateOfBirth", skip_serializing_if = "Option::is_none")]
     pub date_of_birth: Option<String>,
     /// **[CMS-1500 Box 11a]** The insured's sex.
     #[serde(rename = "gender", skip_serializing_if = "Option::is_none")]
     pub gender: Option<models::ProfessionalClaimSubmissionGenderCode>,
-    /// **[CMS-1500 Box 1]** The type of health insurance plan being billed. Pick the type that best matches the plan and payer. For most commercial payers, use `OTHER`.
+    /// **[CMS-1500 Box 1]** The type of health insurance plan being billed. Pick the type that best matches the plan and payer. For most commercial payers, use `OTHER` and set `claimFilingIndicator` to the exact plan type.
     #[serde(rename = "insuranceType")]
     pub insurance_type: models::ProfessionalClaimSubmissionInsuranceType,
     /// **[CMS-1500 Box 1a]** The member ID for the insured's insurance policy, typically found on the insurance card. For Medicare claims, this is the insured's Medicare Beneficiary Identifier (MBI).
@@ -32,7 +35,7 @@ pub struct ProfessionalClaimSubmissionInsured {
     /// **[CMS-1500 Box 4]** The full name of the insured. This is a person for most claims. Provide an organization only for workers' compensation or other property and casualty claims where the policy is held by an entity, such as the patient's employer.
     #[serde(rename = "name")]
     pub name: Box<models::ProfessionalClaimSubmissionQualifiedName>,
-    /// **[CMS-1500 Box 11]** The payer's responsibility level for this claim. This form supports claims to primary payers only.
+    /// The payer's responsibility level for this claim. This form supports claims to primary payers only.
     #[serde(rename = "paymentResponsibilityLevelCode")]
     pub payment_responsibility_level_code: models::ProfessionalClaimSubmissionPaymentResponsibilityLevelCode,
     /// **[CMS-1500 Box 11c]** The name of the insured's insurance plan, typically found on the insurance card.
@@ -54,6 +57,7 @@ impl ProfessionalClaimSubmissionInsured {
     pub fn new(insurance_type: models::ProfessionalClaimSubmissionInsuranceType, name: models::ProfessionalClaimSubmissionQualifiedName, payment_responsibility_level_code: models::ProfessionalClaimSubmissionPaymentResponsibilityLevelCode) -> ProfessionalClaimSubmissionInsured {
         ProfessionalClaimSubmissionInsured {
             address: None,
+            claim_filing_indicator: None,
             date_of_birth: None,
             gender: None,
             insurance_type,
