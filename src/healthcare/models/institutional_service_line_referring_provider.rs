@@ -11,7 +11,7 @@
 use crate::healthcare::models;
 use serde::{Deserialize, Serialize};
 
-/// InstitutionalServiceLineReferringProvider : Information about the provider who referred the patient for care. - Include this object only when the referring provider is different than the provider listed in the `attending` object. - This should be an individual, not an organization, and you should supply at least the provider's `lastName` and an identifier, which is typically the `npi`.
+/// InstitutionalServiceLineReferringProvider : Information about the provider who referred the patient for care. This should be an individual, not an organization, and you must supply at least the provider's `lastName` and an identifier, which is typically the `npi`.  Include this object only when the following are all true: - The claim is for outpatient services. - The referring provider is different than the provider listed in the `attending` object. - The referring provider for this service line is different than the claim-level referring provider in the `referring` object or the `providers` array.  When you include this object, you must also include a claim-level referring provider. Otherwise, Stedi rejects the claim.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct InstitutionalServiceLineReferringProvider {
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
@@ -44,7 +44,7 @@ pub struct InstitutionalServiceLineReferringProvider {
     pub provider_type: Option<models::ReferringProviderType>,
     #[serde(rename = "providerUpinNumber", skip_serializing_if = "Option::is_none")]
     pub provider_upin_number: Option<String>,
-    /// Additional identifiers for the provider. You can set `qualifier` to `2U` - Payer Identification Number.
+    /// Additional identifiers for the provider. Set `qualifier` to `0B` - State License Number, `1G` - Provider UPIN Number, `G2` - Provider Commercial Number, or `LU` - Location Number. `LU` applies only to rendering providers, so Stedi leaves it out for referring providers. Stedi rejects claims with any other `qualifier`. UPIN is deprecated, so don't use `1G`.
     #[serde(rename = "referenceIdentification", skip_serializing_if = "Option::is_none")]
     pub reference_identification: Option<Vec<models::InstitutionalReferenceIdentification>>,
     /// The type of identifier used in `secondaryIdentifier`. Can be set to `0B` - State License Number, `1G` - Provider UPIN Number, or `G2` - Provider Commercial Number. Note that UPIN is deprecated and should not be used.
@@ -63,7 +63,7 @@ pub struct InstitutionalServiceLineReferringProvider {
 }
 
 impl InstitutionalServiceLineReferringProvider {
-    /// Information about the provider who referred the patient for care. - Include this object only when the referring provider is different than the provider listed in the `attending` object. - This should be an individual, not an organization, and you should supply at least the provider's `lastName` and an identifier, which is typically the `npi`.
+    /// Information about the provider who referred the patient for care. This should be an individual, not an organization, and you must supply at least the provider's `lastName` and an identifier, which is typically the `npi`.  Include this object only when the following are all true: - The claim is for outpatient services. - The referring provider is different than the provider listed in the `attending` object. - The referring provider for this service line is different than the claim-level referring provider in the `referring` object or the `providers` array.  When you include this object, you must also include a claim-level referring provider. Otherwise, Stedi rejects the claim.
     pub fn new() -> InstitutionalServiceLineReferringProvider {
         InstitutionalServiceLineReferringProvider {
             address: None,

@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct InstitutionalLineAdjudicationInformation {
-    /// The date the claim was paid.
+    /// The date the claim was paid, formatted as `YYYYMMDD`.
     #[serde(rename = "adjudicationOrPaymentDate")]
     pub adjudication_or_payment_date: String,
     /// The LX assigned number of the service line into which this service line is bundled. It's only used to bundle service lines.
@@ -25,7 +25,7 @@ pub struct InstitutionalLineAdjudicationInformation {
     /// The payer ID for the payer responsible for reimbursement.
     #[serde(rename = "otherPayerPrimaryIdentifier")]
     pub other_payer_primary_identifier: String,
-    /// The number of paid units from the remittance advice. When paid units are not present on the remittance advice, use the original billed units. The maximum length for this property is 8 digits excluding the decimal. When a decimal is used, the maximum number of digits allowed to the right of the decimal is three.
+    /// The number of paid units from the remittance advice. If an 835 ERA doesn't include paid units, use `1`. Some payers leave out paid units even when they paid for more than one unit, so when you billed more than one unit, confirm the paid units with the payer. If you only have a paper Explanation of Benefits (EOB) that doesn't show paid units, use the original billed units. The maximum length for this property is 8 digits excluding the decimal. When a decimal is used, the maximum number of digits allowed to the right of the decimal is three.
     #[serde(rename = "paidServiceUnitCount")]
     pub paid_service_unit_count: String,
     /// The procedure code.
